@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Bestie — A Winter Keepsake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Continuous Falling Snow Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Intricate SVG Lace Trim at Top of Page -->
+  <div class="lace-header" aria-hidden="true"></div>
+
+  <!-- Hidden Audio Player -->
+  <audio id="bg-music" loop></audio>
+  <button id="audio-toggle" class="audio-btn hidden" title="Toggle Music">♪ Playing</button>
+
+  <!-- =========================================================
+       STAGE 1: SNOWY LANDING & START
+  ========================================================= -->
+  <section id="stage-1" class="stage active">
+    <div class="landing-card">
+      <p class="subtitle">A Little Winter Chapter For You</p>
+      <h1 class="main-title">Cone made something 4 Liv</h1>
+      <p class="intro-note">Put on your headphones, let the snow fall, and step inside.</p>
+      <button id="start-btn" class="vintage-btn">Start</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: VINYL SELECTION
+  ========================================================= -->
+  <section id="stage-2" class="stage">
+    <div class="vinyl-container">
+      <h2 class="section-title">Choose a Record for the Night</h2>
+      <p class="section-sub">Pick a vinyl to set the soundtrack for your journey.</p>
+
+      <div class="vinyl-grid">
+        <!-- Vinyl 1 -->
+        <div class="vinyl-choice" data-vinyl="1" data-song="song1.mp3">
+          <div class="sleeve">
+            <img src="vinyl1.png" alt="Vinyl 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="sleeve-fallback">SIDE A<br><span>Track 01</span></div>
+            <div class="record-disc">
+              <div class="record-label">I</div>
+            </div>
+          </div>
+          <span class="vinyl-caption">Record I</span>
+        </div>
+
+        <!-- Vinyl 2 -->
+        <div class="vinyl-choice" data-vinyl="2" data-song="song2.mp3">
+          <div class="sleeve">
+            <img src="vinyl2.png" alt="Vinyl 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="sleeve-fallback">SIDE B<br><span>Track 02</span></div>
+            <div class="record-disc">
+              <div class="record-label">II</div>
+            </div>
+          </div>
+          <span class="vinyl-caption">Record II</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: FIRST LETTER (EDIT YOUR TEXT BELOW)
+  ========================================================= -->
+  <section id="stage-3" class="stage">
+    <div class="parchment-letter">
+      <div class="wax-seal">✦</div>
+      <div class="letter-scroll">
+        <!-- EDIT YOUR FIRST LETTER TEXT HERE -->
+        <h2 class="letter-heading">Dearest Bestie,</h2>
+        <p>
+          I made one little gift 4 u, coz im so gratefull coz a have a friend like u
+        </p>
+        <p>
+          Enjoy gurl, u are smart so u will make this shi done
+        </p>
+        <p class="letter-sign">Kapustochka<br>Petryk</p>
+        <!-- END OF FIRST LETTER TEXT -->
+      </div>
+      <button id="to-quest-btn" class="vintage-btn">Enter the Room →</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 4: RUSTY LAKE INSPIRED PARLOR ESCAPE ROOM
+  ========================================================= -->
+  <section id="stage-4" class="stage">
+    <div class="quest-wrapper">
+      <div class="quest-hud">
+        <span id="room-status">The Damask Parlor — Find the key to escape.</span>
+        <div class="hud-actions">
+          <button id="hint-btn" class="hud-btn">Hint (0/4)</button>
+        </div>
+      </div>
+
+      <!-- Interactive Room Scene matching your reference image -->
+      <div class="room-viewport">
+        <svg id="room-svg" viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Damask Wallpaper Pattern -->
+            <pattern id="damask" width="90" height="90" patternUnits="userSpaceOnUse">
+              <rect width="90" height="90" fill="#7c565e" />
+              <path d="M45 10 C55 25, 70 25, 60 45 C75 55, 65 75, 45 80 C25 75, 15 55, 30 45 C20 25, 35 25, 45 10 Z" fill="#68454d" opacity="0.75"/>
+              <circle cx="45" cy="45" r="6" fill="#8e666f" opacity="0.6"/>
+              <path d="M0 0 Q15 20 0 45 Q15 70 0 90 M90 0 Q75 20 90 45 Q75 70 90 90" stroke="#624048" stroke-width="2" fill="none"/>
+            </pattern>
+
+            <!-- Checkered Perspective Floor -->
+            <pattern id="checker" width="60" height="40" patternUnits="userSpaceOnUse">
+              <rect width="60" height="40" fill="#e6e2dc"/>
+              <polygon points="0,0 30,0 20,40 -10,40" fill="#171617"/>
+              <polygon points="30,0 60,0 50,40 20,40" fill="#e6e2dc"/>
+              <polygon points="60,0 90,0 80,40 50,40" fill="#171617"/>
+            </pattern>
+          </defs>
+
+          <!-- Wall & Baseboard & Floor -->
+          <rect x="0" y="0" width="900" height="505" fill="url(#damask)" />
+          <rect x="0" y="497" width="900" height="8" fill="#4f3d33" stroke="#151212" stroke-width="2"/>
+          <rect x="0" y="505" width="900" height="75" fill="url(#checker)" stroke="#151212" stroke-width="2"/>
+
+          <!-- 6 WALL FRAMES (Exact Layout from Reference) -->
+          <!-- Frame 1: Dark Mirror -->
+          <g class="interactive-obj" id="obj-frame1" data-action="inspect-mirror">
+            <rect x="115" y="75" width="76" height="76" fill="#c9c6c2" stroke="#181515" stroke-width="3"/>
+            <rect x="124" y="84" width="58" height="58" fill="#141416" stroke="#181515" stroke-width="2"/>
+            <polygon points="132,140 144,86 154,86 142,140" fill="#323338" opacity="0.6"/>
+          </g>
+
+          <!-- Frame 2: Tree & Figure -->
+          <g class="interactive-obj" id="obj-frame2" data-action="inspect-tree">
+            <polyline points="222,52 256,34 290,52" fill="none" stroke="#181515" stroke-width="2"/>
+            <rect x="216" y="52" width="80" height="92" fill="#4b3f36" stroke="#181515" stroke-width="3"/>
+            <rect x="225" y="61" width="62" height="74" fill="#4d6847" stroke="#181515" stroke-width="2"/>
+            <rect x="252" y="85" width="8" height="45" fill="#2b211a"/>
+            <circle cx="256" cy="82" r="22" fill="#2e4a2b"/>
+            <rect x="242" y="102" width="10" height="28" fill="#a89e93"/>
+          </g>
+
+          <!-- Frame 3: Crow Head Portrait (Click to tilt & reveal note!) -->
+          <g class="interactive-obj" id="obj-crow" data-action="tilt-crow">
+            <rect x="322" y="68" width="90" height="86" fill="#ebe5dc" stroke="#181515" stroke-width="3"/>
+            <rect x="332" y="78" width="70" height="66" fill="#d8d4ce" stroke="#181515" stroke-width="2"/>
+            <!-- Birch trees -->
+            <line x1="342" y1="78" x2="342" y2="144" stroke="#444" stroke-width="4"/>
+            <line x1="392" y1="78" x2="392" y2="144" stroke="#444" stroke-width="4"/>
+            <!-- Crow figure -->
+            <rect x="357" y="105" width="20" height="38" fill="#2c2a2c"/>
+            <circle cx="367" cy="96" r="9" fill="#171617"/>
+            <polygon points="374,94 388,99 374,101" fill="#171617"/>
+          </g>
+
+          <!-- Frame 4: The Fish (Click to flip fish!) -->
+          <g class="interactive-obj" id="obj-fish" data-action="flip-fish">
+            <polyline points="455,88 492,68 529,88" fill="none" stroke="#181515" stroke-width="2"/>
+            <rect x="444" y="88" width="96" height="114" fill="#a8beb9" stroke="#181515" stroke-width="3"/>
+            <rect x="455" y="99" width="74" height="92" fill="#e9e4dc" stroke="#181515" stroke-width="2"/>
+            <g id="fish-art" transform="translate(492, 145)">
+              <path d="M0,-32 C16,-15 16,12 0,26 C-16,12 -16,-15 0,-32 Z" fill="#dcd7ce" stroke="#181515" stroke-width="2"/>
+              <polygon points="0,26 -10,38 10,38" fill="#dcd7ce" stroke="#181515" stroke-width="2"/>
+              <circle cx="-4" cy="-18" r="2.5" fill="#181515"/>
+              <path d="M-8,-5 Q0,2 8,-5 M-6,6 Q0,12 6,6" fill="none" stroke="#181515" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- Frame 5: Red Woods -->
+          <g class="interactive-obj" id="obj-redwoods" data-action="inspect-redwoods">
+            <rect x="564" y="98" width="72" height="84" fill="#46382f" stroke="#181515" stroke-width="3"/>
+            <rect x="572" y="106" width="56" height="68" fill="#9c2a1c" stroke="#181515" stroke-width="2"/>
+            <line x1="582" y1="106" x2="582" y2="174" stroke="#220a07" stroke-width="3"/>
+            <line x1="600" y1="106" x2="600" y2="174" stroke="#220a07" stroke-width="4"/>
+            <line x1="616" y1="106" x2="616" y2="174" stroke="#220a07" stroke-width="2.5"/>
+          </g>
+
+          <!-- Frame 6: Shadow Silhouette with White Eyes -->
+          <g class="interactive-obj" id="obj-shadow" data-action="inspect-shadow">
+            <polyline points="672,102 708,82 744,102" fill="none" stroke="#181515" stroke-width="2"/>
+            <rect x="662" y="102" width="92" height="106" fill="#473a32" stroke="#181515" stroke-width="3"/>
+            <rect x="672" y="112" width="72" height="86" fill="#2d2d30" stroke="#181515" stroke-width="2"/>
+            <polygon points="672,175 708,138 744,175" fill="#1f1f22"/>
+            <path d="M694,198 L694,160 Q708,152 722,160 L722,198 Z" fill="#09090a"/>
+            <circle cx="708" cy="146" r="11" fill="#09090a"/>
+            <circle cx="704" cy="145" r="2.2" fill="#ffffff"/>
+            <circle cx="712" cy="145" r="2.2" fill="#ffffff"/>
+          </g>
+
+          <!-- TALL WOODEN CABINET (Left) -->
+          <g id="cabinet">
+            <!-- Legs & Main Body -->
+            <polygon points="48,512 62,512 56,532 42,532" fill="#4b3b30" stroke="#151212" stroke-width="2.5"/>
+            <polygon points="212,512 226,512 232,532 218,532" fill="#4b3b30" stroke="#151212" stroke-width="2.5"/>
+            <rect x="44" y="178" width="186" height="334" fill="#6b5646" stroke="#151212" stroke-width="3"/>
+            <rect x="38" y="170" width="198" height="12" fill="#594638" stroke="#151212" stroke-width="3"/>
+
+            <!-- Upper Grid Puzzle Window (Click to open Slider Puzzle) -->
+            <g class="interactive-obj" id="obj-grid-puzzle" data-action="open-grid">
+              <rect x="62" y="196" width="150" height="148" fill="#545456" stroke="#151212" stroke-width="3"/>
+              <!-- Mini preview of the cyan/lime arrows -->
+              <rect x="86" y="246" width="24" height="22" fill="#7bc47f" stroke="#151212" stroke-width="1.5"/>
+              <polyline points="93,251 101,257 93,263" fill="none" stroke="#151212" stroke-width="2"/>
+              <rect x="112" y="246" width="24" height="22" fill="#4aa3ba" stroke="#151212" stroke-width="1.5"/>
+              <polyline points="119,251 127,257 119,263" fill="none" stroke="#151212" stroke-width="2"/>
+            </g>
+
+            <!-- Lower Cube Symbols Panel (Click to open 4-Cube Lock) -->
+            <g class="interactive-obj" id="obj-cube-puzzle" data-action="open-cubes">
+              <rect x="62" y="362" width="150" height="134" fill="#5b483a" stroke="#151212" stroke-width="2.5"/>
+              <rect x="98" y="378" width="78" height="86" fill="#4f3e32" stroke="#151212" stroke-width="2"/>
+              <!-- 4 Mini Cube Icons -->
+              <rect x="106" y="386" width="26" height="28" fill="#d9d2c5" stroke="#151212" stroke-width="2"/>
+              <polygon points="119,391 127,396 127,405 119,410 111,405 111,396" fill="none" stroke="#151212" stroke-width="1.5"/>
+              <rect x="142" y="386" width="26" height="28" fill="#d9d2c5" stroke="#151212" stroke-width="2"/>
+              <polygon points="155,391 163,396 163,405 155,410 147,405 147,396" fill="none" stroke="#151212" stroke-width="1.5"/>
+              <rect x="106" y="424" width="26" height="28" fill="#d9d2c5" stroke="#151212" stroke-width="2"/>
+              <polygon points="119,429 127,434 127,443 119,448 111,443 111,434" fill="none" stroke="#151212" stroke-width="1.5"/>
+              <rect x="142" y="424" width="26" height="28" fill="#d9d2c5" stroke="#151212" stroke-width="2"/>
+              <polygon points="155,429 163,434 163,443 155,448 147,443 147,434" fill="none" stroke="#151212" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- WALL SCONCE LAMP (Click to toggle glow & reveal hidden wall markings!) -->
+          <g class="interactive-obj" id="obj-lamp" data-action="toggle-lamp">
+            <circle cx="272" cy="335" r="9" fill="#c9a84e" stroke="#151212" stroke-width="2"/>
+            <path d="M272,335 Q285,365 312,350 L312,320" fill="none" stroke="#c9a84e" stroke-width="4"/>
+            <polygon points="302,320 322,320 316,304 308,304" fill="#c9a84e" stroke="#151212" stroke-width="2"/>
+            <polygon id="lamp-shade" points="295,304 329,304 322,256 302,256" fill="#ebe3d0" stroke="#151212" stroke-width="2.5"/>
+            <circle id="lamp-glow" cx="312" cy="282" r="55" fill="#ffdf85" opacity="0" pointer-events="none"/>
+          </g>
+
+          <!-- Secret Wall Symbols revealed when Lamp is turned ON -->
+          <g id="secret-wall-symbols" opacity="0" pointer-events="none">
+            <text x="275" y="218" fill="#f7e4a3" font-family="Cinzel, serif" font-size="16" font-weight="bold">I: ◈   II: ❖</text>
+            <text x="275" y="238" fill="#f7e4a3" font-family="Cinzel, serif" font-size="16" font-weight="bold">III: ✦  IV: ❂</text>
+          </g>
+
+          <!-- PIANO STOOL -->
+          <g id="piano-stool">
+            <ellipse cx="332" cy="462" rx="34" ry="8" fill="#635143" stroke="#151212" stroke-width="2.5"/>
+            <line x1="308" y1="468" x2="302" y2="532" stroke="#4a3b30" stroke-width="5"/>
+            <line x1="356" y1="468" x2="362" y2="532" stroke="#4a3b30" stroke-width="5"/>
+            <line x1="332" y1="470" x2="332" y2="526" stroke="#362b23" stroke-width="4"/>
+          </g>
+
+          <!-- GRAND PIANO (Right - Click to play melody puzzle) -->
+          <g class="interactive-obj" id="obj-piano" data-action="open-piano">
+            <!-- Legs -->
+            <polygon points="432,462 448,462 443,534 437,534" fill="#171617" stroke="#000" stroke-width="2"/>
+            <polygon points="562,462 578,462 573,544 567,544" fill="#171617" stroke="#000" stroke-width="2"/>
+            <polygon points="738,448 754,448 749,532 743,532" fill="#171617" stroke="#000" stroke-width="2"/>
+            <!-- Open Lid -->
+            <polygon points="480,382 612,265 764,342 758,365 612,295 495,392" fill="#262426" stroke="#09090a" stroke-width="3"/>
+            <line x1="726" y1="348" x2="726" y2="395" stroke="#121112" stroke-width="4"/>
+            <!-- Main Body -->
+            <path d="M402,418 L485,382 L758,390 L758,448 L572,464 L402,456 Z" fill="#171617" stroke="#09090a" stroke-width="3"/>
+            <!-- Keys Strip -->
+            <polygon points="404,424 474,424 474,435 404,435" fill="#f2efe9" stroke="#09090a" stroke-width="2"/>
+          </g>
+
+          <!-- ESCAPE DOOR / EXIT PORTAL (Appears once all locks are solved!) -->
+          <g class="interactive-obj hidden" id="obj-exit-portal" data-action="escape-room">
+            <rect x="782" y="235" width="92" height="262" rx="44" fill="#1d1417" stroke="#d4af37" stroke-width="3"/>
+            <rect x="792" y="246" width="72" height="248" rx="36" fill="#e8eff7"/>
+            <text x="828" y="370" text-anchor="middle" fill="#2a1d1f" font-family="Cinzel, serif" font-size="13" font-weight="bold">STEP INTO</text>
+            <text x="828" y="388" text-anchor="middle" fill="#2a1d1f" font-family="Cinzel, serif" font-size="13" font-weight="bold">THE SNOW</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Inventory Bar -->
+      <div class="inventory-bar">
+        <span class="inv-label">INVENTORY:</span>
+        <div id="inv-slots" class="inv-slots">
+          <div class="inv-slot empty" id="slot-1"></div>
+          <div class="inv-slot empty" id="slot-2"></div>
+          <div class="inv-slot empty" id="slot-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUZZLE & INSPECTION MODAL OVERLAY -->
+    <div id="puzzle-modal" class="modal hidden">
+      <div class="modal-box">
+        <button id="close-modal" class="close-btn">✕</button>
+        <h3 id="modal-title">Inspect</h3>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 5: LETTER LEFT IN THE SNOW -> PIC1, PIC2 & FINAL TEXT
+  ========================================================= -->
+  <section id="stage-5" class="stage">
+    <!-- Phase A: Envelope lying in the snow -->
+    <div id="snow-envelope-view" class="snow-find-container">
+      <p class="snow-whisper">You stepped outside into the quiet snow... something was left behind for you.</p>
+      <div id="pick-letter-btn" class="snow-envelope" title="Click to pick up the letter">
+        <div class="env-flap"></div>
+        <div class="env-seal">♥</div>
+        <span class="env-tag">Pick up the letter</span>
+      </div>
+    </div>
+
+    <!-- Phase B: Opened Letter with pic1, pic2 and your text -->
+    <div id="final-letter-view" class="parchment-letter final-spread hidden">
+      <div class="wax-seal">♥</div>
+      <div class="photo-duo">
+        <figure class="polaroid tilt-left">
+          <img src="pic1.jpg" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="pic-fallback">pic1.jpg</div>
+          <figcaption>I</figcaption>
+        </figure>
+        <figure class="polaroid tilt-right">
+          <img src="pic2.jpg" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="pic-fallback">pic2.jpg</div>
+          <figcaption>II</figcaption>
+        </figure>
+      </div>
+
+      <div class="letter-scroll final-text">
+        <!-- EDIT YOUR FINAL SNOW LETTER TEXT HERE -->
+        <h2 class="letter-heading">HZOR MERI OMAGAD</h2>
+        <p>
+          Meri es tari menq canotacanq u es shat shnorhakal em vor dzerq bereci qo nman lav ynker, du shat lav ynker es u shat lav mard es, es qez shat gnahatum em, u cankanum em qez amenalavy hajord tari
+        </p>
+        <p>
+         Husam myus tari irar el aveli lav kchanachenq, u aveli lav klini u du finaly kgas hayastan u khandipenq
+        </p>
+        <p class="letter-sign">There is one Conan for Olivia<br>Your Conan </p>
+        <!-- END OF FINAL LETTER TEXT -->
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
